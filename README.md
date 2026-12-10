@@ -41,7 +41,7 @@ dotnet add package BlazorBarcodeScanner.ZXing.Cpp
 
 ### 2. Reference the JS libraries
 
-Add the following lines inside the `<head>` tag in either: `wwwroot\index.html`/`_Layout.cshtml`/`_Host.cshtml`/`App.razor` depending on whether you're running WebAssembly or Server and your .NET version.
+Add the following lines before the `</body>` tag in either: `wwwroot\index.html`/`_Layout.cshtml`/`_Host.cshtml`/`App.razor` depending on whether you're running WebAssembly or Server and your .NET version.
 
 For `BlazorBarcodeScanner.ZXing.JS`:
 
