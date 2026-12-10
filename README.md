@@ -41,7 +41,7 @@ dotnet add package BlazorBarcodeScanner.ZXing.Cpp
 
 ### 2. Reference the JS libraries
 
-Add the following lines to `wwwroot\index.html` (for server side `_Host.cshtml`) before the `</body>` tag.
+Add the following lines inside the `<head>` tag in either: `wwwroot\index.html`/`_Layout.cshtml`/`_Host.cshtml`/`App.razor` depending on whether you're running WebAssembly or Server and your .NET version.
 
 For `BlazorBarcodeScanner.ZXing.JS`:
 
@@ -71,10 +71,16 @@ or
 @using BlazorBarcodeScanner.ZXing.Cpp
 ```
 
-Add following component ( with `default parameters `) to anywhere you want in your page/component
+Add following component ( with `default parameters`) to anywhere you want in your page/component
 
 ```html
 <BlazorBarcodeScanner.ZXing.JS.BarcodeReader />
+```
+
+or the following for Cpp
+
+```html
+<BlazorBarcodeScanner.ZXing.Cpp.BarcodeReader />
 ```
 
 or with `custom parameters` ( below shows default values of parameters)
@@ -92,8 +98,8 @@ or with `custom parameters` ( below shows default values of parameters)
  />
 
 ```
-
-Note that `ShowToggleTorch` is an experimental feature.
+> [!NOTE]
+> Note that `ShowToggleTorch` is an experimental feature.
 
 ### Receiving callbacks
 #### OnBarcodeReceived
@@ -159,7 +165,8 @@ In some applications it might be useful to take a still image of the frame that 
 This functionality can be enabled by setting the `DecodedPictureCapture` attribute to `true`. This will cause the component to store last image successfully decoded.
 Upon successful deciding (e.g. reception of `OnCodeReceived`), the picture can be accessed by invoking `CaptureLastDecodedPicture`.
 
-**Warning**: Bear in mind that capturing those pictures might impair performance, CPU load or battery life.
+> [!WARNING]
+> Bear in mind that capturing those pictures might impair performance, CPU load or battery life.
 
 ### Setting stream quality
 While keeping resolution low speeds up image processing, it might yield poor detection performance due to the limited image quality.
@@ -170,7 +177,8 @@ In order to allow the application to trade speed for quality, the stream resolut
 
 If set to `null` or `0`, a default (browser dependent?) resolution is applied (e.g. 640px by 480px). If set to any number `>0`, the camera stream is requested with the given setting. The settings are used as `ideal` constraint for `getUserMedia` (see [constraints doc](https://developer.mozilla.org/en-US/docs/Web/API/Media_Streams_API/Constraints#specifying_a_range_of_values). Doing so allows for achieving highest resolution by requesting rediculous high numbers for either dimension, causing  the browser to fall back to the maximum feasable for the device of choice.
 
-**Warning**: While increasing the stream resolution might improve your application's code reading performance, it might greatly affect the over all user experience (e.g. through a drop of the frame rate, increased CPU usage, bad battery life, ...)
+> [!WARNING]
+> While increasing the stream resolution might improve your application's code reading performance, it might greatly affect the over all user experience (e.g. through a drop of the frame rate, increased CPU usage, bad battery life, ...)
 
 ### Supported Formats
 Both engines auto-detect a wide variety of barcode types. For more information see
